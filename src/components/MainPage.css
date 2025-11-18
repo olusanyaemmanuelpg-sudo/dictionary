@@ -1,6 +1,6 @@
 /** @format */
 
-body {
+.page {
 	padding: 20px 300px;
 }
 header {
@@ -68,4 +68,23 @@ header .nav {
 }
 .switch input:checked + label::after {
 	transform: translateX(19px);
+}
+main {
+	margin-top: 50px;
+}
+main .search-field {
+	display: flex;
+	align-items: center;
+	border-radius: 20px;
+	background-color: hsl(0, 2%, 90%);
+	width: 100%;
+	padding: 3px 20px;
+}
+main input {
+	width: 100%;
+	border: none;
+	font-size: 1.5rem;
+	padding: 10px 0;
+	background: transparent;
+	outline: none;
 }

@@ -4,7 +4,7 @@ import './MainPage.css';
 
 export function MainPage() {
 	return (
-		<>
+		<div className='page'>
 			<header>
 				<div className='logo'>
 					<img src='images\dictionary.png' alt='Dictionary Logo' />
@@ -24,6 +24,13 @@ export function MainPage() {
 					<img src='images\moon.png' alt='Moon Icon' />
 				</div>
 			</header>
-		</>
+			<main>
+				<div className='search-field'>
+					<input type='text' name='input' />
+					<img src='images\search-icon.png' alt='Search Icon' />
+				</div>
+				<div className='dictionay-content'></div>
+			</main>
+		</div>
 	);
 }

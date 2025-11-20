@@ -1,10 +1,19 @@
 /** @format */
 
+import { useState } from 'react';
 import './MainPage.css';
 
 export function MainPage() {
+	const [toggle, setToggle] = useState(false);
+	const changeBg = () => {
+		if (toggle) {
+			setToggle(false);
+		} else {
+			setToggle(true);
+		}
+	};
 	return (
-		<div className='page'>
+		<div className={toggle ? 'dark' : 'page'}>
 			<header>
 				<div className='logo'>
 					<img src='images\dictionary.png' alt='Dictionary Logo' />
@@ -18,7 +27,7 @@ export function MainPage() {
 						</select>
 					</div>
 					<div className='switch'>
-						<input type='checkbox' id='toggle-switch' />
+						<input type='checkbox' id='toggle-switch' onClick={changeBg} />
 						<label htmlFor='toggle-switch'></label>
 					</div>
 					<img src='images\moon.png' alt='Moon Icon' />

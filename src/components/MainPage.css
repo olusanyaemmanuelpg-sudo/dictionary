@@ -3,6 +3,11 @@
 .page {
 	padding: 20px 300px;
 }
+.dark {
+	background-color: black;
+	color: white;
+	padding: 20px 300px;
+}
 header {
 	display: flex;
 	justify-content: space-between;

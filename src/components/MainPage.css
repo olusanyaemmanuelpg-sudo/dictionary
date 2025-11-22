@@ -2,11 +2,13 @@
 
 .page {
 	padding: 20px 300px;
+	height: 100%;
 }
 .dark {
 	background-color: black;
 	color: white;
 	padding: 20px 300px;
+	height: 100%;
 }
 header {
 	display: flex;
@@ -85,6 +87,12 @@ main .search-field {
 	width: 100%;
 	padding: 3px 20px;
 }
+main .search-field img {
+	width: 20px;
+	height: 20px;
+	margin-right: 10px;
+	cursor: pointer;
+}
 main input {
 	width: 100%;
 	border: none;
@@ -100,6 +108,9 @@ main input {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+}
+.dictionary-header img {
+	cursor: pointer;
 }
 .dictionary-word h1 {
 	font-size: 3rem;

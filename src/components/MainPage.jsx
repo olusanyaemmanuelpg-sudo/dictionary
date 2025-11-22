@@ -12,6 +12,8 @@ export function MainPage() {
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState(null);
 
+	const [font, setFont] = useState('serif');
+
 	const displayText = (event) => {
 		setInputText(event.target.value);
 		setError(null);
@@ -49,19 +51,32 @@ export function MainPage() {
 			audio.play();
 		}
 	};
-
+	const fontMap = {
+		serif: 'serif',
+		sans: 'sans-serif',
+		mono: 'monospace',
+	};
 	return (
-		<div className={toggle ? 'dark' : 'page'}>
+		<div
+			className={toggle ? 'dark' : 'page'}
+			style={{ fontFamily: fontMap[font] }}>
 			<header>
 				<div className='logo'>
 					<img src='images\\dictionary.png' alt='Dictionary Logo' />
 				</div>
 				<div className='nav'>
 					<div className='dropdown'>
-						<select name='dropdown' id='dropdown'>
-							<option value='name'>San-Serif</option>
-							<option value='name'>Serif</option>
-							<option value='name'>Mono</option>
+						<select
+							name='dropdown'
+							id='dropdown'
+							className={toggle ? 'drop-color' : ''}
+							value={font}
+							onChange={(e) => {
+								setFont(e.target.value);
+							}}>
+							<option value='serif'>Serif</option>
+							<option value='sans'>San-Serif</option>
+							<option value='mono'>Mono</option>
 						</select>
 					</div>
 					<div className='switch'>
@@ -81,6 +96,7 @@ export function MainPage() {
 						onChange={displayText}
 						onKeyDown={handleWord}
 						placeholder='Search for any word...'
+						style={{ fontFamily: fontMap[font], fontSize: '1.5rem' }}
 					/>
 					<img
 						src='images\\search-icon.png'
@@ -140,13 +156,12 @@ export function MainPage() {
 																{def.definition}
 																{def.example && (
 																	<span className='example'>
-																		{' '}
 																		"{def.example}"
 																	</span>
 																)}
 																{def.synonyms && def.synonyms.length > 0 && (
 																	<div className='def-synonyms'>
-																		<strong>Synonyms:</strong>{' '}
+																		<strong>Synonyms:</strong>
 																		{def.synonyms.join(', ')}
 																	</div>
 																)}

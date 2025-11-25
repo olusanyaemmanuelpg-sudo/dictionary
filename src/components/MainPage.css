@@ -4,12 +4,14 @@
 	padding: 20px 300px;
 	min-height: 100vh;
 	background-color: rgb(244, 236, 219);
+	width: 100%;
 }
 .dark {
 	background-color: black;
 	color: white !important;
 	padding: 20px 300px;
 	min-height: 100vh;
+	width: 100%;
 }
 header {
 	display: flex;
@@ -117,6 +119,11 @@ main input {
 	justify-content: space-between;
 	align-items: center;
 }
+.play-btn {
+	border: none;
+	border-radius: 56px;
+	background: none;
+}
 .dictionary-header img {
 	cursor: pointer;
 }
@@ -134,7 +141,7 @@ main input {
 	width: 60px;
 	height: 60px;
 	padding: 15px;
-	background-color: hsl(0, 2%, 90%);
+	background-color: hsl(291.03deg 100% 88.17%);
 	color: hsl(266, 91%, 55%);
 	border-radius: 50%;
 }
@@ -196,6 +203,63 @@ main input {
 	font-size: 1rem !important;
 }
 .source-p a {
-	color: black !important;
+	color: black;
 	text-align: center;
+}
+.source-a {
+	color: white !important;
+}
+
+@media (max-width: 1000px) {
+	.page,
+	.dark {
+		padding: 20px 200px;
+	}
+}
+@media (max-width: 900px) {
+	.page,
+	.dark {
+		padding: 20px 150px;
+	}
+}
+@media (max-width: 800px) {
+	.page,
+	.dark {
+		padding: 20px 130px;
+	}
+}
+@media (max-width: 700px) {
+	.page,
+	.dark {
+		padding: 20px 100px;
+	}
+}
+@media (max-width: 600px) {
+	.page,
+	.dark {
+		padding: 20px 70px;
+	}
+}
+@media (max-width: 500px) {
+	.page,
+	.dark {
+		padding: 20px 40px;
+	}
+	.source {
+		flex-wrap: wrap;
+		gap: 20px;
+	}
+}
+@media (max-width: 430px) {
+	.page,
+	.dark {
+		padding: 20px 30px;
+	}
+}
+@media (max-width: 350px) {
+	.synonyms {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 20px;
+	}
 }

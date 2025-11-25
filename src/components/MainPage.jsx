@@ -62,7 +62,14 @@ export function MainPage() {
 			style={{ fontFamily: fontMap[font] }}>
 			<header>
 				<div className='logo'>
-					<img src='images\\dictionary.png' alt='Dictionary Logo' />
+					<img
+						src={
+							toggle
+								? 'images/dictionary-darkmode.png'
+								: 'images/dictionary.png'
+						}
+						alt='Dictionary Logo'
+					/>
 				</div>
 				<div className='nav'>
 					<div className='dropdown'>
@@ -83,7 +90,10 @@ export function MainPage() {
 						<input type='checkbox' id='toggle-switch' onClick={changeBg} />
 						<label htmlFor='toggle-switch'></label>
 					</div>
-					<img src='images\\moon.png' alt='Moon Icon' />
+					<img
+						src={toggle ? 'images/moon-darkmode.png' : 'images/moon.png'}
+						alt='Moon Icon'
+					/>
 				</div>
 			</header>
 
@@ -186,6 +196,7 @@ export function MainPage() {
 											<p>Source</p>
 											<p className=' source-p'>
 												<a
+													className={toggle ? 'source-a' : ''}
 													href={entry?.sourceUrls?.[0] || '#'}
 													target='_blank'
 													rel='noreferrer'>
